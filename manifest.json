@@ -1,0 +1,12 @@
+{
+  "domain": "osf_pc40",
+  "name": "OSF Pool-Control 40",
+  "codeowners": ["@local"],
+  "documentation": "https://www.osf.de/download/documents/documents.php?device=PC-40",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "config_flow": true,
+  "icon": "mdi:pool",
+  "requirements": ["aiohttp>=3.9"],
+  "version": "0.9.0"
+}

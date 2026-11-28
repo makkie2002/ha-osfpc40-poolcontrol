@@ -1,0 +1,15 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Pool-Control 40",
+        "description": "Local polling. Old manual sensor.pc40 is left untouched and can run side by side.",
+        "data": {
+          "host": "Controller IP, e.g. 192.168.42.80",
+          "pin": "User PIN (default 1234)",
+          "scan_interval": "Poll interval seconds (10-300, default 15)"
+        }
+      }
+    }
+  }
+}
