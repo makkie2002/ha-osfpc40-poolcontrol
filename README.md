@@ -11,4 +11,4 @@ Local-polling integration for OSF `PC-40.net` pool controllers (firmware ver.2.7
 HACS custom repository → `osf_pc40`, or copy `custom_components/osf_pc40` to HA `custom_components/`. Add integration: host `192.168.1.80`, PIN `1234`, interval `15`.
 
 ## Verify
-`python3 -m unittest discover -s custom_components/osf_pc40/tests -v` (no network writes).
+`python3 -m unittest discover -s tests -v` (no network writes).

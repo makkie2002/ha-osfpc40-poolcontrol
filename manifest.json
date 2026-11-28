@@ -1,7 +1,7 @@
 {
   "domain": "osf_pc40",
   "name": "OSF Pool-Control 40",
-  "codeowners": ["@local"],
+  "codeowners": ["@makkie2002"],
   "documentation": "https://www.osf.de/download/documents/documents.php?device=PC-40",
   "integration_type": "device",
   "iot_class": "local_polling",

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect to Pool-Control 40",
-        "description": "Local polling. Old manual sensor.pc40 is left untouched and can run side by side.",
+        "description": "Local polling of your Pool-Control 40 over your LAN.",
         "data": {
           "host": "Controller IP, e.g. 192.168.1.80",
           "pin": "User PIN (default 1234)",
