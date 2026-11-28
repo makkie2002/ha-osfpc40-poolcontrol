@@ -1,6 +1,6 @@
 # OSF Pool-Control 40 (HACS)
 
-Local-polling integration for `PC-40.net` ver.2.7. Old manual `sensor.pc40` is untouched; this runs side by side.
+Local-polling integration for OSF `PC-40.net` pool controllers (firmware ver.2.7).
 
 ## Entities
 - Sensors: pool temperature (`index.jsn wtival`), air temperature (`atival`), solar temperature (`stival`, unavailable when `&nbsp;`/no solar).
