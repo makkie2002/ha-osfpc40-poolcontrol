@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 COMP = Path(__file__).resolve().parents[1]
-LIVE = Path("/home/marc/opencode-projects/temp/reverse-engineer/pc40_live_2026-10-17")
+LIVE = Path.home() / "opencode-projects/temp/reverse-engineer/pc40_live_2026-10-17"
 
 
 def _load_api():
@@ -38,7 +38,10 @@ def _read(name: str) -> str:
     p = LIVE / name
     if p.is_file():
         return p.read_text(encoding="utf-8", errors="replace")
-    return (Path("/tmp/pc40_live") / name).read_text(encoding="utf-8", errors="replace")
+    q = Path("/tmp/pc40_live") / name
+    if q.is_file():
+        return q.read_text(encoding="utf-8", errors="replace")
+    raise unittest.SkipTest(f"live fixture {name} not present (private, not in repo)")
 
 
 class TestLiveSnapshot(unittest.TestCase):
@@ -61,7 +64,7 @@ class TestLiveSnapshot(unittest.TestCase):
         menhand = {"pump_manual": False, "eco_manual": False, "backwash_manual": False}
         io = {"pump_on": False, "fill_valve": False, "eco_speed": False,
               "water_temp": 17.1, "air_temp": 16.6, "raw_pairs": {}}
-        infos = {"device": "PC-40.net", "serial": "700", "pool_temp": 17.1,
+        infos = {"device": "PC-40.net", "serial": "123", "pool_temp": 17.1,
                  "setpoint": 2.0, "air_temp": 16.6, "filter_text": "Standby",
                  "heater_text": "x", "auxval": "0", "mvstat": "0",
                  "clock": "", "date": "", "isodat": ""}
@@ -71,7 +74,8 @@ class TestLiveSnapshot(unittest.TestCase):
     def test_infos_jsn_device(self):
         d = parse_infos_jsn(_read("infos.jsn"))
         self.assertEqual(d["device"], "PC-40.net")
-        self.assertEqual(d["serial"], "700")
+        # serial comes from the private live fixture; only assert shape, not value
+        self.assertTrue(d["serial"] and d["serial"].isdigit())
         self.assertAlmostEqual(d["pool_temp"], 17.1, places=1)
 
     def test_menhand_manual_codes(self):
@@ -108,7 +112,7 @@ class TestLiveSnapshot(unittest.TestCase):
         base = {"pool_temp": 17.0, "air_temp": 16.6, "setpoint": 2.0,
                 "solar_temp_jsn": None, "filter_text": "Standby", "heater_text": "x",
                 "mode_icon": "", "filter_icon": "", "heater_icon": "", "solar_icon": ""}
-        infos = {"device": "PC-40.net", "serial": "700", "pool_temp": 17.0,
+        infos = {"device": "PC-40.net", "serial": "123", "pool_temp": 17.0,
                  "setpoint": 2.0, "air_temp": 16.6, "filter_text": "Standby",
                  "heater_text": "x", "auxval": "0", "mvstat": "0",
                  "clock": "", "date": "", "isodat": ""}
@@ -130,7 +134,7 @@ class TestLiveSnapshot(unittest.TestCase):
         index = {"pool_temp": 17.0, "air_temp": 16.6, "setpoint": 2.0,
                  "solar_temp_jsn": None, "filter_text": "Filtratiemodus (ECO)", "heater_text": "x",
                  "mode_icon": "", "filter_icon": "", "heater_icon": "", "solar_icon": ""}
-        infos = {"device": "PC-40.net", "serial": "700", "pool_temp": 17.0,
+        infos = {"device": "PC-40.net", "serial": "123", "pool_temp": 17.0,
                  "setpoint": 2.0, "air_temp": 16.6, "filter_text": "Filtratiemodus (ECO)",
                  "heater_text": "x", "auxval": "0", "mvstat": "0",
                  "clock": "", "date": "", "isodat": ""}
@@ -145,10 +149,17 @@ class TestLiveSnapshot(unittest.TestCase):
         from const import entity_slug
 
         api = self._api()
-        about = api.parse_about(_read("about.htm"))
-        self.assertEqual(about["serial"], "700")
-        self.assertEqual(about["mac"], "00:50:c2:ee:0b:bc")
-        self.assertEqual(about["ip"], "192.168.42.80")
+        # synthetic about.htm (same layout as firmware ver.2.7); fake IDs
+        about_html = (
+            '<div class="halb">Nr.123</div><div class="halb">Device-ID=a1b2c3</div>'
+            '<div class="halb">IP=<a href="http://192.168.1.80/">192.168.1.80</a></div>'
+            '<div class="halb">MAC=02:00:5E:AA:BB:CC</div>'
+            '<div class="halb">ver.2.7</div><div class="halb">Jul 24 2026</div>'
+        )
+        about = api.parse_about(about_html)
+        self.assertEqual(about["serial"], "123")
+        self.assertEqual(about["mac"], "02:00:5e:aa:bb:cc")
+        self.assertEqual(about["ip"], "192.168.1.80")
         self.assertEqual(about["fw_version"], "2.7")
         self.assertIn("2026", about["fw_date"])
         s = api.merge_snapshot(api.parse_index_jsn(_read("index.jsn")),
@@ -156,7 +167,8 @@ class TestLiveSnapshot(unittest.TestCase):
                                api.parse_menhand(_read("menhand.htm")),
                                api.parse_testindx(_read("testindx.htm")), about)
         self.assertEqual(s.fw_version, "2.7")
-        self.assertEqual(s.mac, "00:50:c2:ee:0b:bc")
+        self.assertEqual(s.mac, "02:00:5e:aa:bb:cc")
+        # note: s.serial comes from infos.jsn (live fixture), not about.htm
         self.assertEqual(entity_slug("device_info"), "osfpc40_device_info")
 
     def _api(self):
