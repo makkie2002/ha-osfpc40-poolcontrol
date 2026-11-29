@@ -8,5 +8,5 @@
   "config_flow": true,
   "icon": "mdi:pool",
   "requirements": ["aiohttp>=3.9"],
-  "version": "0.9.0"
+  "version": "0.9.1"
 }
