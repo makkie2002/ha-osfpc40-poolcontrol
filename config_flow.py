@@ -1,4 +1,4 @@
-"""Config flow: host + user PIN + poll interval. Old sensor.pc40 untouched."""
+"""Config flow: host + user PIN + poll interval."""
 from __future__ import annotations
 
 import voluptuous as vol

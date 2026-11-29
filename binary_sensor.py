@@ -1,4 +1,4 @@
-"""Binary sensors: pump running, filling valve (skimmer). No heater on this unit."""
+"""Binary sensors: pump running, skimmer filling valve."""
 from __future__ import annotations
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity

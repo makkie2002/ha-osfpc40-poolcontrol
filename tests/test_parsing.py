@@ -88,7 +88,7 @@ class TestLiveSnapshot(unittest.TestCase):
     def test_testindx_io(self):
         io = parse_testindx(_read("testindx.htm"))
         self.assertIs(io["pump_on"], False)
-        self.assertIs(io["fill_valve"], False)  # Magnetventil AUS
+        self.assertIs(io["fill_valve"], False)  # device reports Magnetventil AUS (= off)
         self.assertAlmostEqual(io["water_temp"], 17.0, places=1)
         self.assertAlmostEqual(io["air_temp"], 16.6, places=1)
 

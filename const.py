@@ -15,8 +15,8 @@ def entity_slug(key: str) -> str:
     return f"{ENTITY_ID_PREFIX}_{key}"
 
 
-# firmware modify codes (verified live 2026-10-17, Dutch UI, ver.2.7):
-# menhand.htm: 0025=Filtratiepomp, 0027=ECO modus, 0026=Terugspoelen (NOT exposed)
+# firmware modify codes (device UI labels are Dutch, firmware ver.2.7):
+# menhand.htm: 0025=pump manual override, 0027=ECO mode, 0026=backwash (NOT exposed)
 # index.htm modest: 0088=AUX output toggle (pool lights, aux-0/aux-1.gif, auxval 0/1)
 PUMP_MANUAL_CODE = "0025"
 ECO_MANUAL_CODE = "0027"

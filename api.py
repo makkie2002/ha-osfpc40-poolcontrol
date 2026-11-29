@@ -63,8 +63,8 @@ def parse_infos_jsn(payload: str) -> dict:
 
 
 def parse_menhand(html_text: str) -> dict:
-    """Manual states from menhand.htm images. Verified live:
-    0025 Filtratiepomp t-hand-0/1.gif, 0027 ECO modus eco40-0/1.gif."""
+    """Manual override states from menhand.htm images.
+    Pump manual = 0025 (t-hand-0/1.gif), ECO mode = 0027 (eco40-0/1.gif)."""
     lower = html_text.lower()
     def img_on(base: str) -> bool | None:
         if f"{base}-1.gif" in lower:

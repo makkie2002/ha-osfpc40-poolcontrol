@@ -1,4 +1,4 @@
-"""Sensors: pool + air temperature + pump mode 0/1/2 (read-only)."""
+"""Sensors: pool/air/solar temperature, pump mode, pool level, device info (read-only)."""
 from __future__ import annotations
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
